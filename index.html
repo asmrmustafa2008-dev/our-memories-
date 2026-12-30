@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لِحَبِيبَتِي، وَذِكْرَيَاتِنَا الْجَمِيلَةِ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Amiri & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF5EB',
+            parchment: '#F3E9D7',
+            sepia: '#3E2723',
+            burgundy: '#7B3F46',
+            gold: '#C5A059',
+          },
+          fontFamily: {
+            amiri: ['Amiri', 'serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Warm vintage cream paper background */
+    body {
+      background-color: #FAF5EB;
+      background-image:
+        radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(62, 39, 35, 0.05) 1px, transparent 0),
+        linear-gradient(160deg, #FAF5EB 0%, #F3E9D7 55%, #FAF5EB 100%);
+      background-size: 44px 44px, 28px 28px, 100% 100%;
+      background-position: 0 0, 14px 14px, 0 0;
+      color: #3E2723;
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-poetry {
+      font-family: 'Amiri', serif;
+      line-height: 2.25;
+    }
+
+    .paper-card {
+      background: rgba(255, 252, 246, 0.94);
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      box-shadow:
+        0 14px 36px rgba(62, 39, 35, 0.08),
+        inset 0 0 42px rgba(243, 233, 215, 0.55);
+    }
+
+    .scrapbook-spread {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .scrapbook-spread {
+        grid-template-columns: minmax(210px, 0.85fr) minmax(0, 1.5fr) minmax(210px, 0.85fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .polaroid-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      align-items: center;
+      min-width: 0;
+    }
+
+    .polaroid {
+      background: #FFFEFC;
+      padding: 10px 10px 16px 10px;
+      border: 1px solid rgba(62, 39, 35, 0.08);
+      box-shadow:
+        0 12px 24px rgba(62, 39, 35, 0.14),
+        0 3px 8px rgba(62, 39, 35, 0.07);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+      width: 100%;
+      max-width: 235px;
+    }
+
+    .polaroid:hover {
+      transform: translateX(0px) rotate(0deg) scale(1.03) translateY(-4px) !important;
+      box-shadow:
+        0 20px 36px rgba(62, 39, 35, 0.2),
+        0 6px 14px rgba(62, 39, 35, 0.1);
+      z-index: 20;
+    }
+
+    .masking-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      width: 82px;
+      height: 22px;
+      background: rgba(235, 222, 195, 0.9);
+      border-left: 1px dashed rgba(62, 39, 35, 0.18);
+      border-right: 1px dashed rgba(62, 39, 35, 0.18);
+      box-shadow: 0 2px 5px rgba(62, 39, 35, 0.08);
+      z-index: 10;
+    }
+
+    @keyframes driftDown {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.5; }
+      85% { opacity: 0.35; }
+      100% {
+        transform: translateY(108vh) translateX(24px) rotate(160deg);
+        opacity: 0;
+      }
+    }
+    .ambient-particle {
+      position: fixed;
+      top: -20px;
+      pointer-events: none;
+      z-index: 1;
+      animation: driftDown linear infinite;
+      user-select: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8 relative">
+
+  <!-- Subtle floating dried-petal / star accents -->
+  <div id="particles-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Decorative SVG accents -->
+  <svg class="fixed top-6 right-4 w-20 h-20 text-gold/25 pointer-events-none z-0" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+    <path d="M50 50 C35 20, 15 25, 30 50 C15 75, 35 80, 50 50 Z" />
+    <path d="M50 50 C65 20, 85 25, 70 50 C85 75, 65 80, 50 50 Z" />
+    <path d="M50 50 C20 35, 25 15, 50 30 C75 15, 80 35, 50 50 Z" />
+    <circle cx="50" cy="50" r="6" class="text-burgundy/30" />
+  </svg>
+  <svg class="fixed bottom-8 left-4 w-24 h-24 text-burgundy/15 pointer-events-none z-0" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+    <path d="M50 15 Q60 40 85 50 Q60 60 50 85 Q40 60 15 50 Q40 40 50 15 Z" />
+    <circle cx="50" cy="50" r="7" class="text-gold/40" />
+  </svg>
+
+  <main class="max-w-6xl mx-auto space-y-12 relative z-10">
+
+    <!-- Header + Embedded YouTube Player -->
+    <header class="text-center space-y-6 pt-2">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-parchment border border-gold/40 text-sepia/80 text-xs sm:text-sm font-medium shadow-sm">
+        <span>✦</span>
+        <span>دَفْتَرُ ذِكْرَيَاتِنَا الْخَاصُّ</span>
+        <span>✦</span>
+      </div>
+
+      <h1 class="font-poetry text-3xl sm:text-5xl md:text-6xl font-bold text-sepia leading-tight drop-shadow-sm">
+        لِحَبِيبَتِي، وَذِكْرَيَاتِنَا الْجَمِيلَةِ
+      </h1>
+
+      <div class="flex items-center justify-center gap-3 text-gold">
+        <span class="h-px w-16 sm:w-28 bg-gradient-to-l from-gold/70 to-transparent"></span>
+        <span class="text-lg">❦</span>
+        <span class="h-px w-16 sm:w-28 bg-gradient-to-r from-gold/70 to-transparent"></span>
+      </div>
+
+      <!-- Embedded YouTube Audio Player -->
+      <section class="paper-card rounded-3xl p-5 sm:p-6 max-w-xl mx-auto text-right space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[11px] sm:text-xs text-sepia/70 font-medium">أُغْنِيَتُنَا فِي الْخَلْفِيَّةِ</p>
+            <h2 class="font-poetry text-lg sm:text-xl font-bold text-sepia truncate">حسين غزال – كل سنة حبك أظل</h2>
+          </div>
+          <a
+            href="https://www.youtube.com/watch?v=6eRqQImINlU"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1 rounded-full bg-parchment hover:bg-gold/25 border border-gold/40 text-burgundy text-xs font-medium transition-colors shrink-0"
+          >
+            فتح على يوتيوب
+          </a>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-gold/30 shadow-inner aspect-video bg-sepia/10">
+          <iframe
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/6eRqQImINlU?rel=0"
+            title="حسين غزال - كل سنة حبك أظل"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+    </header>
+
+    <!-- Section 1: Apology -->
+    <section>
+      <div class="paper-card rounded-3xl p-6 sm:p-10">
+        <div class="scrapbook-spread">
+          <div id="polaroids-apology-right" class="polaroid-side order-2 lg:order-1"></div>
+
+          <div class="text-center order-1 lg:order-2 px-1 sm:px-4 min-w-0">
+            <span class="inline-block px-4 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs sm:text-sm font-bold mb-4">
+              أَوَّلًا • الِاعْتِذَارُ
+            </span>
+            <p class="font-poetry text-xl sm:text-2xl text-sepia/95 text-center">
+              حَبِيبَتِي، أَسْتَفْتِحُ كَلَامِي بِاعْتِذَارٍ يَخْرُجُ مِنْ أَعْمَاقِ قَلْبِي قَبْلَ لِسَانِي؛ عَنْ كُلِّ هَفْوَةٍ زَلَّ بِهَا قَلَمِي أَوْ فِعْلِي، وَعَنْ كُلِّ لَحْظَةٍ أَثْقَلْتُ فِيهَا صَدْرَكِ دُونَ قَصْدٍ، أَوْ قَصَّرْتُ فِي حَقِّكِ فِيمَا يَلِيقُ بِطُهْرِ قَلْبِكِ. لَا عُذْرَ يُبَرِّرُ مَا أَغْضَبَكِ، وَلَكِنَّ لَكِ فِي عُنُقِي عَهْدًا أَنْ أَتَعَلَّمَ، وَأَنْ أَكُونَ لَكِ سَكَنًا لَا يُؤْذِيكِ أَبَدًا.
+            </p>
+          </div>
+
+          <div id="polaroids-apology-left" class="polaroid-side order-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Ghazal, deeds, place in heart & Classical Arabic poetry -->
+    <section>
+      <div class="paper-card rounded-3xl p-6 sm:p-10">
+        <div class="scrapbook-spread">
+          <div id="polaroids-love-right" class="polaroid-side order-2 lg:order-1"></div>
+
+          <div class="space-y-7 order-1 lg:order-2 px-1 sm:px-4 min-w-0">
+            <div class="text-center">
+              <span class="inline-block px-4 py-1 rounded-full bg-gold/20 text-sepia text-xs sm:text-sm font-bold mb-4">
+                ثَانِيًا • الْغَزَلُ وَمَكَانَتُكِ فِي قَلْبِي
+              </span>
+              <p class="font-poetry text-xl sm:text-2xl text-sepia/95 text-center">
+                ثُمَّ إِنَّ لَكِ فِي قَلْبِي مَعَزَّةً لَا تُقَاسُ بِالْكَلِمَاتِ، وَلَا تَحُدُّهَا الْأَيَّامُ؛ أَنْتِ النُّورُ الَّذِي يُصْلِحُ مَا أَفْسَدَهُ التَّعَبُ، وَأَنْتِ الْأَفْعَالُ النَّبِيلَةُ الَّتِي تَجْعَلُنِي أَفْخَرُ بِكِ كُلَّمَا ذَكَرْتُكِ. جَمَالُكِ لَيْسَ عَابِرًا، بَلْ هُوَ هَيْبَةٌ وَرِقَّةٌ تَجْتَمِعَانِ فِي مَلَامِحِكِ وَحُضُورِكِ، وَحُبِّي لَكِ يَكْبُرُ كُلَّمَا ازْدَدْتُ يَقِينًا بِأَنَّكِ اخْتِيَارُ رُوحِي.
+              </p>
+            </div>
+
+            <div class="rounded-2xl bg-parchment/90 border-2 border-gold/40 px-4 py-7 sm:p-8 text-center relative shadow-inner">
+              <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-cream px-4 py-0.5 rounded-full border border-gold/45 text-burgundy font-poetry text-sm font-bold whitespace-nowrap">
+                أَبْيَاتٌ فِي الْغَزَلِ
+              </span>
+
+              <div class="font-poetry text-lg sm:text-2xl text-burgundy space-y-5 mt-2">
+                <p class="leading-[2.2]">
+                  تَبْـدُو فَتَسْـرِقُ مِنْ عَيْنَـيَّ أَغْـنِيَتِي
+                  <span class="inline-block mx-2 text-gold">***</span>
+                  وَيَرْجِـفُ الْقَلْـبُ إِجْلَالًا لِمَرْآهَـا
+                </p>
+                <p class="leading-[2.2]">
+                  فِي طَرْفِهَا سِحْـرُ لَيْلٍ لَا يُقَاوَمُـهُ
+                  <span class="inline-block mx-2 text-gold">***</span>
+                  قَلْـبٌ، وَفِي الْقَـدِّ مَا يَسْبِي وَيَتْلَاهَـا
+                </p>
+                <p class="leading-[2.2]">
+                  يَا ذَاتَ حُسْـنٍ إِذَا مَا لَاحَ مَبْسَمُهَـا
+                  <span class="inline-block mx-2 text-gold">***</span>
+                  ذَابَ الْعَتَـابُ، وَأَحْيَا الْوَصْـلَ ذِكْرَاهَـا
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div id="polaroids-love-left" class="polaroid-side order-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: New Year greeting -->
+    <section>
+      <div class="paper-card rounded-3xl p-6 sm:p-10">
+        <div class="scrapbook-spread">
+          <div id="polaroids-newyear-right" class="polaroid-side order-2 lg:order-1"></div>
+
+          <div class="text-center space-y-4 order-1 lg:order-2 px-1 sm:px-4 min-w-0">
+            <div class="text-gold text-xl select-none">✧ ✦ ✧</div>
+            <span class="inline-block px-4 py-1 rounded-full bg-burgundy/10 text-burgundy text-xs sm:text-sm font-bold">
+              ثَالِثًا • تَهْنِئَةُ السَّنَةِ الْجَدِيدَةِ
+            </span>
+            <p class="font-poetry text-xl sm:text-2xl text-sepia/95 max-w-2xl mx-auto">
+              وَمَعَ إِطْلَالَةِ السَّنَةِ الْجَدِيدَةِ، أَتَمَنَّى لَكِ عَامًا يَلِيقُ بِصَفَاءِ رُوحِكِ؛ عَامًا يَحْمِلُ لَكِ بَشَائِرَ الْفَرَحِ، وَرَاحَةَ الْبَالِ، وَتَحَقُّقَ الْأَمَانِي، وَأَنْ تَبْقَيْ بِجَانِبِي كُلَّمَا انْطَوَى عَامٌ وَأَقْبَلَ آخَرُ.
+            </p>
+            <p class="font-poetry text-2xl sm:text-3xl font-bold text-burgundy pt-1">
+              كُلُّ عَامٍ وَأَنْتِ عِيدِي وَأَجْمَلُ أَقْدَارِي.
+            </p>
+          </div>
+
+          <div id="polaroids-newyear-left" class="polaroid-side order-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center pb-8 pt-2 text-sepia/70 font-poetry text-lg">
+      صُنِعَ بِكُلِّ حُبٍّ لِأَجْلِكِ ♥
+    </footer>
+  </main>
+
+  <script>
+    const sectionsPolaroids = {
+      apology: {
+        right: [
+          { id: 1, file: 'https://i.postimg.cc/0NjHRCtq/IMG-20261224-110241-129.jpg', caption: 'أَجْمَلُ ذِكْرَى تَجْمَعُنَا', tilt: -3.5, offsetX: -4, tapeTilt: -4 },
+        ],
+        left: [
+          { id: 2, file: 'https://i.postimg.cc/8cQyvgTK/IMG-20261224-110147-920.jpg', caption: 'مُنْذُ الْبِدَايَةِ وَنَحْنُ مَعًا', tilt: 4, offsetX: 5, tapeTilt: 5 },
+        ],
+      },
+      love: {
+        right: [
+          { id: 3, file: 'https://i.postimg.cc/vH8Tsgdv/1798651964925.jpg', caption: 'كُلُّ تَفَاصِيلِكِ فَنٌّ', tilt: -4, offsetX: -6, tapeTilt: -3 },
+          { id: 4, file: 'https://i.postimg.cc/ncf5jBLN/1798651879482.jpg', caption: 'جَمَالُكِ يَأْسِرُ الْقَلْبَ', tilt: 3.5, offsetX: 6, tapeTilt: 4 },
+        ],
+        left: [
+          { id: 5, file: 'https://i.postimg.cc/brkBVNmt/1798651892508.jpg', caption: 'مَعَزَّتُكِ لَا تَحُدُّهَا الْأَيَّامُ', tilt: 3.5, offsetX: 6, tapeTilt: 3 },
+          { id: 6, file: 'https://i.postimg.cc/GpgVHfBk/1798651907931.jpg', caption: 'هَيْبَةٌ وَرِقَّةٌ لَا تُوصَفُ', tilt: -3.5, offsetX: -6, tapeTilt: -5 },
+        ],
+      },
+      newyear: {
+        right: [
+          { id: 7, file: 'https://i.postimg.cc/RZ9j8K5t/1798651930485.jpg', caption: 'ضَحْكَتُكِ نُورُ أَيَّامِي', tilt: -3, offsetX: -5, tapeTilt: -2 },
+        ],
+        left: [
+          { id: 8, file: 'https://i.postimg.cc/90rkdY7p/1798651948669.jpg', caption: 'كُلُّ عَامٍ وَأَنْتِ عِيدِي', tilt: 4.5, offsetX: 4, tapeTilt: 4 },
+        ],
+      },
+    };
+
+    function buildPolaroidHTML(item) {
+      return `
+        <article
+          class="polaroid rounded-sm"
+          style="transform: translateX(${item.offsetX}px) rotate(${item.tilt}deg);"
+        >
+          <div class="masking-tape" style="transform: translateX(-50%) rotate(${item.tapeTilt}deg);"></div>
+          <div class="aspect-square bg-parchment/80 overflow-hidden relative flex items-center justify-center border border-sepia/10">
+            <img
+              id="photo-img-${item.id}"
+              src="${item.file}"
+              alt="${item.caption}"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <p class="font-poetry text-center text-lg sm:text-xl text-sepia mt-3">
+            ${item.caption}
+          </p>
+        </article>
+      `;
+    }
+
+    function renderAllPolaroids() {
+      document.getElementById('polaroids-apology-right').innerHTML =
+        sectionsPolaroids.apology.right.map(buildPolaroidHTML).join('');
+      document.getElementById('polaroids-apology-left').innerHTML =
+        sectionsPolaroids.apology.left.map(buildPolaroidHTML).join('');
+
+      document.getElementById('polaroids-love-right').innerHTML =
+        sectionsPolaroids.love.right.map(buildPolaroidHTML).join('');
+      document.getElementById('polaroids-love-left').innerHTML =
+        sectionsPolaroids.love.left.map(buildPolaroidHTML).join('');
+
+      document.getElementById('polaroids-newyear-right').innerHTML =
+        sectionsPolaroids.newyear.right.map(buildPolaroidHTML).join('');
+      document.getElementById('polaroids-newyear-left').innerHTML =
+        sectionsPolaroids.newyear.left.map(buildPolaroidHTML).join('');
+    }
+
+    function createParticles() {
+      const layer = document.getElementById('particles-layer');
+      const items = ['✦', '❀', '✧', '·'];
+      const colors = ['rgba(197, 160, 89, 0.45)', 'rgba(123, 63, 70, 0.25)'];
+      for (let i = 0; i < 14; i++) {
+        const span = document.createElement('span');
+        span.className = 'ambient-particle';
+        span.textContent = items[i % items.length];
+        span.style.left = `${Math.random() * 98}vw`;
+        span.style.fontSize = `${Math.random() * 10 + 10}px`;
+        span.style.color = colors[i % colors.length];
+        span.style.animationDuration = `${Math.random() * 12 + 14}s`;
+        span.style.animationDelay = `${Math.random() * 10}s`;
+        layer.appendChild(span);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAllPolaroids();
+      createParticles();
+    });
+  </script>
+</body>
+</html>
